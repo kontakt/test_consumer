@@ -15,3 +15,10 @@ jobs:
         alert-lookup: true
         compat-lookup: true
         github-token: "${{ github.token }}"
+
+    - name: Print SemVer outputs
+      run: |
+        echo "Dependency: ${{ steps.dependabot-metadata.outputs.dependency-names }}"
+        echo "Update type: ${{ steps.dependabot-metadata.outputs.update-type }}"
+        echo "Previous version: ${{ steps.dependabot-metadata.outputs.previous-version }}"
+        echo "New version: ${{ steps.dependabot-metadata.outputs.new-version }}"
